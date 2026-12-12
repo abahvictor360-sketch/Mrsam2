@@ -4,194 +4,223 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut" />
   <title>Mr &amp; Mrs Sam · Wedding Invitation</title>
-  <meta name="description" content="You are invited to celebrate the wedding of Mr &amp; Mrs Sam." />
-  <meta name="theme-color" content="#5c0f1d" />
+  <meta name="description" content="You are invited to the wedding of Ifuemi &amp; Samuel — 13 March 2027." />
+  <meta name="theme-color" content="#4a0814" />
   <meta property="og:title" content="Mr &amp; Mrs Sam · Wedding Invitation" />
-  <meta property="og:description" content="Join us as we begin our forever." />
+  <meta property="og:description" content="Ifuemi &amp; Samuel — Saturday, 13 March 2027" />
   <meta property="og:image" content="/images/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 
-  <!-- Opening envelope -->
+  <!-- ============ OPENER ============ -->
   <div class="opener" id="opener">
+    <div class="curtain-panel left"></div>
+    <div class="curtain-panel right"></div>
     <div class="opener-inner">
-      <p class="eyebrow light">You are cordially invited</p>
-      <h1 class="script light" data-bind="title"></h1>
-      <div class="seal" aria-hidden="true">S</div>
-      <button class="btn btn-ivory" id="openInvite">Open Invitation</button>
+      <p class="kicker light">You are cordially invited to</p>
+      <p class="kicker light">the wedding of</p>
+      <h1 class="opener-names"><span data-bind="brideShort"></span> <em>&amp;</em> <span data-bind="groomShort"></span></h1>
+      <div class="seal" aria-hidden="true"><span>S</span></div>
+      <button class="btn btn-ivory shimmer" id="openInvite">Open Invitation</button>
     </div>
   </div>
 
   <button class="music" id="musicBtn" aria-label="Play music" hidden>
-    <span class="music-icon">♪</span><span class="music-label">Tap to play</span>
+    <span class="music-icon">♫</span><span class="music-label">Tap to play</span>
   </button>
   <audio id="bgMusic" loop preload="none"></audio>
 
-  <!-- Hero -->
+  <!-- ============ HERO ============ -->
   <header class="hero" id="top">
-    <div class="drape drape-left" aria-hidden="true"></div>
-    <div class="drape drape-right" aria-hidden="true"></div>
-    <div class="hero-content reveal">
-      <div class="oval"><img src="/images/hero.jpg" alt="The couple" /></div>
-      <p class="eyebrow light">The Wedding Celebration of</p>
-      <h1 class="script light hero-title" data-bind="title"></h1>
-      <p class="hero-date" data-bind="dateLong"></p>
-      <p class="hero-time" data-bind="time"></p>
-      <p class="hero-note">Together with their families, they invite you to celebrate their marriage.</p>
+    <div class="hero-bg" data-parallax="0.35"></div>
+    <img class="florals hero-florals" src="/images/florals.webp" alt="" aria-hidden="true" data-parallax="-0.12" />
+    <div class="hero-content">
+      <div class="oval-wrap hero-step" style="--d:0s">
+        <div class="oval-ring"></div>
+        <div class="oval"><img src="/images/hero.jpg" alt="Ifuemi and Samuel" /></div>
+      </div>
+      <p class="kicker light hero-step" style="--d:.25s">The Wedding Celebration</p>
+      <h1 class="hero-names hero-step" style="--d:.4s"><span data-bind="brideShort"></span> <em>&amp;</em> <span data-bind="groomShort"></span></h1>
+      <p class="hero-date hero-step" style="--d:.55s" data-bind="dateShort"></p>
+      <p class="hero-time hero-step" style="--d:.65s" data-bind="time"></p>
+      <p class="hero-note hero-step" style="--d:.8s">Together with their families, they invite you to celebrate their marriage.</p>
+      <a href="#invite" class="scroll-cue hero-step" style="--d:1s" aria-label="Scroll down"><span></span></a>
     </div>
   </header>
 
-  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" data-ribbon></div></div>
 
   <main>
-    <!-- Invitation card -->
-    <section class="section ivory">
-      <article class="card invite reveal">
-        <p class="eyebrow">Special Invitation</p>
-        <div class="rings" aria-hidden="true">
-          <svg viewBox="0 0 64 40" width="64" height="40"><circle cx="24" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="40" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M36 6l4-4 4 4-4 3z" fill="currentColor"/></svg>
+    <!-- ============ INVITATION ============ -->
+    <section class="paper section" id="invite">
+      <svg class="swoosh swoosh-tr" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 0 C 120 40, 150 90, 200 110 L200 0 Z" class="sw-fill"/><path d="M40 0 C 110 50, 140 100, 200 125" class="sw-line"/></svg>
+      <svg class="swoosh swoosh-bl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 70 C 60 100, 90 160, 140 200 L0 200 Z" class="sw-fill"/><path d="M0 55 C 70 95, 100 160, 160 200" class="sw-line"/></svg>
+      <svg class="sprig sprig-tr" viewBox="0 0 120 120" aria-hidden="true"><g class="sprig-g"><path d="M10 110 C 40 80, 70 50, 110 10" /><ellipse cx="40" cy="78" rx="10" ry="4" transform="rotate(-50 40 78)"/><ellipse cx="58" cy="58" rx="10" ry="4" transform="rotate(-30 58 58)"/><ellipse cx="78" cy="40" rx="10" ry="4" transform="rotate(-60 78 40)"/><ellipse cx="50" cy="72" rx="9" ry="3.5" transform="rotate(-10 50 72)"/><ellipse cx="70" cy="52" rx="9" ry="3.5" transform="rotate(-80 70 52)"/><circle cx="96" cy="24" r="6"/><circle cx="86" cy="30" r="4"/></g></svg>
+
+      <div class="invite-inner">
+        <p class="kicker reveal" data-anim="up">Special Invitation</p>
+        <div class="rings reveal" data-anim="zoom" aria-hidden="true">
+          <svg viewBox="0 0 70 46" width="58" height="38"><circle cx="26" cy="27" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="27" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 8l4-5 4 5-4 4z" fill="currentColor"/></svg>
         </div>
-        <p class="lede">A beautiful beginning to a lifetime of love, laughter and memories.</p>
-        <p class="eyebrow small">The families of</p>
-        <p class="family" data-bind="brideFamily"></p>
-        <p class="amp">&amp;</p>
-        <p class="family" data-bind="groomFamily"></p>
-        <p class="lede">joyfully invite you to the wedding ceremony of their children</p>
-        <h2 class="couple-names"><span data-bind="brideName"></span><span class="amp-big">&amp;</span><span data-bind="groomName"></span></h2>
-      </article>
+        <p class="lede reveal" data-anim="up">A beautiful beginning to a lifetime of love, laughter and memories.</p>
+        <p class="kicker small reveal" data-anim="up">The Families of</p>
+        <p class="family reveal" data-anim="left" data-bind="brideFamily"></p>
+        <p class="amp reveal" data-anim="zoom">&amp;</p>
+        <p class="family reveal" data-anim="right" data-bind="groomFamily"></p>
+        <p class="lede reveal" data-anim="up">Cordially invite you to the wedding ceremony of their children</p>
+        <p class="kicker small reveal" data-anim="up">Their Children</p>
+        <h2 class="full-name reveal" data-anim="up" data-bind="brideName"></h2>
+        <p class="amp reveal" data-anim="zoom">&amp;</p>
+        <h2 class="full-name reveal" data-anim="up" data-bind="groomName"></h2>
+      </div>
     </section>
 
-    <!-- Save the date -->
-    <section class="section champagne">
-      <div class="save-date reveal">
-        <div class="framed"><img src="/images/laugh.jpg" alt="The couple laughing together" loading="lazy" /></div>
-        <div class="calendar card">
+    <!-- ============ SAVE THE DATE ============ -->
+    <section class="paper section save-date">
+      <div class="frame-stack">
+        <div class="framed reveal" data-anim="zoom"><img src="/images/laugh.jpg" alt="Ifuemi and Samuel laughing together" loading="lazy" /></div>
+        <div class="calendar reveal" data-anim="rise">
           <h3 class="cal-title" id="calTitle"></h3>
           <div class="cal-grid" id="calGrid"></div>
         </div>
       </div>
-      <div class="countdown reveal">
-        <p class="pill">Official Countdown</p>
-        <div class="cd-boxes">
-          <div><span id="cdD">00</span><small>Days</small></div>
-          <b>:</b>
-          <div><span id="cdH">00</span><small>Hours</small></div>
-          <b>:</b>
-          <div><span id="cdM">00</span><small>Mins</small></div>
-          <b>:</b>
-          <div><span id="cdS">00</span><small>Secs</small></div>
+
+      <div class="countdown">
+        <p class="pill reveal" data-anim="drop">Official Countdown</p>
+        <div class="cd-box reveal" data-anim="zoom">
+          <div><span id="cdD">00</span><small>Days</small></div><b>:</b>
+          <div><span id="cdH">00</span><small>Hours</small></div><b>:</b>
+          <div><span id="cdM">00</span><small>Min</small></div><b>:</b>
+          <div><span id="cdS">00</span><small>Sec</small></div>
         </div>
-        <p class="pill alt" id="cdNote">Until We Say I Do</p>
+        <p class="pill pill-under reveal" data-anim="up" id="cdNote">Until We Say I Do</p>
       </div>
     </section>
 
-    <!-- Our story -->
-    <section class="section ivory">
-      <p class="eyebrow center">Our Love Story</p>
-      <h2 class="section-title">Meet the Couple</h2>
-      <div class="story-grid">
-        <article class="card person reveal">
-          <div class="portrait"><img src="/images/lace.jpg" alt="The bride" loading="lazy" style="object-position:72% 30%" /></div>
-          <h3>The Bride</h3>
-          <p class="person-name" data-bind="brideName"></p>
-          <button class="btn btn-small" data-toggle="brideStory">View Story</button>
-          <p class="story" id="brideStory" data-bind="brideStory" hidden></p>
-        </article>
-        <article class="card person reveal">
-          <div class="portrait"><img src="/images/studio-white.jpg" alt="The groom" loading="lazy" style="object-position:30% 25%" /></div>
-          <h3>The Groom</h3>
-          <p class="person-name" data-bind="groomName"></p>
-          <button class="btn btn-small" data-toggle="groomStory">View Story</button>
-          <p class="story" id="groomStory" data-bind="groomStory" hidden></p>
-        </article>
-      </div>
+    <!-- ============ OUR STORY ============ -->
+    <section class="paper section story-section">
+      <svg class="swoosh swoosh-tr" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 0 C 120 40, 150 90, 200 110 L200 0 Z" class="sw-fill"/><path d="M40 0 C 110 50, 140 100, 200 125" class="sw-line"/></svg>
+      <p class="kicker reveal" data-anim="up">Our Story</p>
+      <h2 class="title reveal" data-anim="up">How It All Began</h2>
+
+      <article class="person reveal" data-anim="left">
+        <div class="portrait"><img src="/images/lace.jpg" alt="The bride" loading="lazy" style="object-position:74% 30%" /></div>
+        <h3>Bride</h3>
+        <p class="person-name" data-bind="brideName"></p>
+        <button class="btn-mauve" data-toggle="brideStory" aria-expanded="false">View Story</button>
+        <div class="story" id="brideStory"><p data-bind="brideStory"></p></div>
+      </article>
+
+      <article class="person reveal" data-anim="right">
+        <div class="portrait"><img src="/images/studio-white.jpg" alt="The groom" loading="lazy" style="object-position:28% 22%" /></div>
+        <h3>Groom</h3>
+        <p class="person-name" data-bind="groomName"></p>
+        <button class="btn-mauve" data-toggle="groomStory" aria-expanded="false">View Story</button>
+        <div class="story" id="groomStory"><p data-bind="groomStory"></p></div>
+      </article>
     </section>
 
-    <!-- Puzzle -->
-    <section class="section burgundy">
-      <div class="card glass puzzle-card reveal">
-        <p class="eyebrow light">A little something for our guests</p>
-        <h2 class="section-title light">A Little Wedding Fun</h2>
-        <p class="light-text">Tap two pieces to swap them and rebuild our picture.</p>
-        <div class="progress"><div class="progress-bar" id="pzBar"></div></div>
+    <!-- ============ PUZZLE ============ -->
+    <section class="curtain section">
+      <div class="curtain-bg" data-parallax="0.2"></div>
+      <div class="glass puzzle-card reveal" data-anim="rise">
+        <p class="kicker light">A little something for our guests</p>
+        <h2 class="title light">A Little Wedding Fun</h2>
+        <p class="glass-text">Take a moment to play this special part of our celebration.</p>
         <p class="pz-count" id="pzCount">0 of 9 pieces correct</p>
+        <div class="progress"><div class="progress-bar" id="pzBar"></div></div>
         <div class="puzzle" id="puzzle"></div>
+        <p class="glass-text small" id="pzHint">Tap two pieces to swap them and rebuild the picture.</p>
         <p class="pz-done" id="pzDone" hidden>Beautiful! You completed the puzzle. ♥</p>
-        <button class="btn btn-ivory btn-small" id="pzShuffle">Shuffle again</button>
+        <button class="btn btn-ivory btn-small" id="pzShuffle">Shuffle</button>
       </div>
     </section>
 
-    <!-- Gallery -->
-    <section class="section mocha">
-      <h2 class="section-title light">Our Gallery</h2>
-      <p class="eyebrow light center">Swipe through our moments</p>
-      <div class="gallery" id="gallery"></div>
+    <!-- ============ GALLERY ============ -->
+    <section class="curtain section gallery-section">
+      <div class="curtain-bg" data-parallax="0.2"></div>
+      <h2 class="gallery-title reveal" data-anim="up">Our Gallery</h2>
+      <div class="gallery">
+        <div class="gallery-track" id="galleryTrack"></div>
+      </div>
+      <img class="florals gallery-florals" src="/images/florals.webp" alt="" aria-hidden="true" loading="lazy" />
     </section>
 
-    <!-- Programme -->
-    <section class="section ivory">
-      <div class="card reveal">
-        <p class="eyebrow">The Order of Events</p>
-        <h2 class="section-title">Programme of the Day</h2>
-        <p class="lede">Our big day is coming! Here's how we've arranged the events.</p>
+    <!-- ============ PROGRAMME ============ -->
+    <section class="paper section lace">
+      <div class="lace-edge" aria-hidden="true"></div>
+      <h2 class="caps-title reveal" data-anim="up">Programme of the Day</h2>
+      <p class="lede reveal" data-anim="up">Our big day is coming soon. Here's how we've arranged the events for you.</p>
+      <div class="prog-btns reveal" data-anim="up">
+        <button class="btn btn-small" id="progToggle" aria-expanded="false">View Programme</button>
+        <button class="btn btn-small btn-outline" id="progPrint">Download Programme (PDF)</button>
+      </div>
+      <div class="prog-wrap" id="progWrap">
         <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
 
-    <!-- Venue -->
-    <section class="section champagne">
-      <p class="eyebrow center">Wedding Day Location</p>
-      <h2 class="section-title">Join Us At</h2>
-      <div class="venues" id="venues"></div>
+    <!-- ============ VENUE ============ -->
+    <section class="paper section">
+      <svg class="swoosh swoosh-bl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 70 C 60 100, 90 160, 140 200 L0 200 Z" class="sw-fill"/><path d="M0 55 C 70 95, 100 160, 160 200" class="sw-line"/></svg>
+      <p class="kicker reveal" data-anim="up">Wedding Day Location</p>
+      <h2 class="title reveal" data-anim="up">Join Us At</h2>
+      <div id="venues"></div>
     </section>
 
-    <!-- Gifting -->
-    <section class="section burgundy">
-      <div class="card glass reveal">
-        <h2 class="section-title light">Gifting</h2>
-        <p class="light-text">Your presence is the greatest gift. If you'd still love to bless our new beginning, you may use the details below. Thank you for your love and generosity.</p>
+    <!-- ============ GIFTING ============ -->
+    <section class="curtain section gifting">
+      <div class="curtain-bg blurred" data-parallax="0.2"></div>
+      <img class="florals gift-florals" src="/images/florals.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div class="glass reveal" data-anim="rise">
+        <h2 class="title light">Gifting</h2>
+        <p class="glass-text">Your presence is the greatest gift. If you would still love to bless our new beginning, you may use the details below. Thank you for your love and generosity.</p>
         <div class="bank" id="bank"></div>
-        <p class="script light thanks">Thank you for celebrating with us</p>
+        <p class="thanks">Thank you for celebrating with us.</p>
       </div>
     </section>
 
-    <!-- Dress code -->
-    <section class="section ivory">
-      <p class="eyebrow center">What to Wear</p>
-      <h2 class="section-title">Colours of the Day</h2>
-      <p class="lede center">Kindly dress in any of our wedding colours.</p>
+    <!-- ============ DRESS CODE ============ -->
+    <section class="paper section">
+      <p class="kicker reveal" data-anim="up">What to Wear</p>
+      <h2 class="title reveal" data-anim="up">Dress Code</h2>
+      <p class="colours reveal" data-anim="up"><strong>Wedding Colours:</strong> Ivory, Champagne, Burgundy and Mocha</p>
       <div class="swatches">
-        <figure class="swatch reveal"><img src="/images/fabric-ivory.jpg" alt="Ivory satin" loading="lazy" /><figcaption>Ivory</figcaption></figure>
-        <figure class="swatch reveal"><img src="/images/fabric-champagne.jpg" alt="Champagne satin" loading="lazy" /><figcaption>Champagne</figcaption></figure>
-        <figure class="swatch reveal"><img src="/images/fabric-burgundy.jpg" alt="Burgundy satin" loading="lazy" /><figcaption>Burgundy</figcaption></figure>
-        <figure class="swatch reveal"><img src="/images/fabric-mocha.jpg" alt="Mocha satin" loading="lazy" /><figcaption>Mocha</figcaption></figure>
+        <figure class="swatch reveal" data-anim="flip"><img src="/images/fabric-ivory.jpg" alt="Ivory satin" loading="lazy" /><figcaption>Ivory</figcaption></figure>
+        <figure class="swatch reveal" data-anim="flip" style="--delay:.12s"><img src="/images/fabric-champagne.jpg" alt="Champagne satin" loading="lazy" /><figcaption>Champagne</figcaption></figure>
+        <figure class="swatch reveal" data-anim="flip" style="--delay:.24s"><img src="/images/fabric-burgundy.jpg" alt="Burgundy satin" loading="lazy" /><figcaption>Burgundy</figcaption></figure>
+        <figure class="swatch reveal" data-anim="flip" style="--delay:.36s"><img src="/images/fabric-mocha.jpg" alt="Mocha satin" loading="lazy" /><figcaption>Mocha</figcaption></figure>
       </div>
-      <p class="hashtag" data-bind="hashtag"></p>
+      <p class="hashtag reveal" data-anim="up" data-bind="hashtag"></p>
     </section>
 
-    <!-- RSVP -->
-    <section class="section champagne">
-      <div class="card reveal">
-        <p class="eyebrow">RSVP</p>
-        <h2 class="section-title">Kindly Confirm Your Attendance</h2>
-        <p class="lede">We would love to celebrate this special day with you. Choose an option below to confirm your attendance.</p>
-        <div class="rsvp" id="rsvp"></div>
-      </div>
+    <div class="ribbon" aria-hidden="true"><div class="ribbon-track reverse" data-ribbon></div></div>
+
+    <!-- ============ RSVP ============ -->
+    <section class="paper section">
+      <svg class="swoosh swoosh-tr" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 0 C 120 40, 150 90, 200 110 L200 0 Z" class="sw-fill"/><path d="M40 0 C 110 50, 140 100, 200 125" class="sw-line"/></svg>
+      <p class="kicker reveal" data-anim="up">RSVP</p>
+      <h2 class="title reveal" data-anim="up">Kindly Confirm Your Attendance</h2>
+      <p class="lede reveal" data-anim="up">We would love to celebrate this special day with you. Choose an RSVP option below to confirm your attendance.</p>
+      <div class="rsvp reveal" data-anim="up" id="rsvp"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="script light" data-bind="title"></p>
-    <p data-bind="dateLong"></p>
+    <div class="curtain-bg" aria-hidden="true"></div>
+    <p class="footer-names"><span data-bind="brideShort"></span> <em>&amp;</em> <span data-bind="groomShort"></span></p>
+    <p class="footer-date" data-bind="dateShort"></p>
+    <p class="footer-tag" data-bind="title"></p>
     <a href="#top" class="to-top">Back to top ↑</a>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="/script.js"></script>
 </body>
 </html>
