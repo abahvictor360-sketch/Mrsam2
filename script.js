@@ -24,18 +24,15 @@ const CONFIG = {
 
   programme: [
     ["1:30 PM", "Guest arrival"],
-    ["2:00 PM", "Traditional wedding ceremony"],
-    ["3:30 PM", "Photographs with the couple"],
-    ["4:00 PM", "Reception & grand entrance"],
-    ["4:30 PM", "Opening prayer"],
-    ["5:00 PM", "Toasts & speeches"],
-    ["5:30 PM", "Cutting of the cake"],
-    ["6:00 PM", "Dinner & dancing"],
+    ["2:00 PM", "Opening prayer"],
+    ["2:15 PM", "Wedding ceremony"],
+    ["3:30 PM", "Closing prayer & blessings"],
+    ["4:00 PM", "Photographs with the couple"],
   ],
 
   venues: [
     {
-      label: "Ceremony & Reception",
+      label: "Wedding Ceremony",
       name: "Venue Name",
       address: "Venue address, City, State",
       when: "From 2:00 PM",
