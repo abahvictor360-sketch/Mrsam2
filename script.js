@@ -53,14 +53,18 @@ const CONFIG = {
   ],
 
   gallery: [
-    "/images/hero.jpg",
-    "/images/trad-burgundy.jpg",
-    "/images/lace.jpg",
-    "/images/satin-red.jpg",
-    "/images/trad-plum.jpg",
-    "/images/studio-white.jpg",
-    "/images/trad-lilac.jpg",
-    "/images/laugh.jpg",
+    "/images/gallery-01.jpg",
+    "/images/gallery-02.jpg",
+    "/images/gallery-03.jpg",
+    "/images/gallery-04.jpg",
+    "/images/gallery-05.jpg",
+    "/images/gallery-06.jpg",
+    "/images/gallery-07.jpg",
+    "/images/gallery-08.jpg",
+    "/images/gallery-09.jpg",
+    "/images/gallery-10.jpg",
+    "/images/gallery-11.jpg",
+    "/images/gallery-12.jpg",
   ],
 
   // Optional background music: put an mp3 in /music and set e.g. "/music/song.mp3"

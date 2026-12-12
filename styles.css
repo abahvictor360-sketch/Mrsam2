@@ -291,7 +291,7 @@ body.opened .oval-wrap { animation: ovalIn 1.4s var(--ease) .4s forwards; }
   transition: gap .5s, padding .5s;
 }
 .piece {
-  border: 0; cursor: pointer; background-image: url("/images/laugh.jpg"); background-size: 300% 300%;
+  border: 0; cursor: pointer; background-image: url("/images/puzzle.jpg"); background-size: 300% 300%;
   transition: transform .3s var(--ease), filter .3s; outline: 3px solid transparent; outline-offset: -3px;
 }
 .piece.selected { outline-color: var(--gold); transform: scale(.92); filter: brightness(1.1); }
