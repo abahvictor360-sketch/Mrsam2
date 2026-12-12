@@ -221,7 +221,7 @@ body.opened .oval-wrap { animation: ovalIn 1.4s var(--ease) .4s forwards; }
 /* ===== Save the date ===== */
 .frame-stack { position: relative; padding-top: 1.5rem; }
 .framed { padding: 9px; background: var(--burgundy); border-radius: 6px; box-shadow: var(--shadow); width: 88%; margin: 0 auto; }
-.framed img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 3px; }
+.framed img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 0%; border-radius: 3px; }
 .calendar {
   position: relative; width: 82%; margin: -2.6rem auto 0; background: var(--ivory); border-radius: 4px;
   padding: 1.3rem 1rem 1rem; box-shadow: 0 22px 40px -16px rgba(42,24,18,.55);
@@ -264,7 +264,7 @@ body.opened .oval-wrap { animation: ovalIn 1.4s var(--ease) .4s forwards; }
   border-radius: 14px; padding: 1.6rem 1.2rem 1.4rem; margin-top: 1.6rem; box-shadow: var(--shadow);
 }
 .portrait { width: 64%; margin: 0 auto 1rem; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px -10px rgba(42,24,18,.4); }
-.portrait img { width: 100%; aspect-ratio: 1.15; object-fit: cover; transition: transform 1.2s var(--ease); }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s var(--ease); }
 .person:hover .portrait img { transform: scale(1.06); }
 .person h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); }
 .person-name { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.15rem; margin-bottom: .7rem; }
@@ -309,10 +309,10 @@ body.opened .oval-wrap { animation: ovalIn 1.4s var(--ease) .4s forwards; }
   max-width: 1100px; scrollbar-width: thin; scrollbar-color: var(--champagne-2) transparent;
 }
 .gallery figure {
-  flex: 0 0 min(72vw, 320px); scroll-snap-align: center; border-radius: 160px 160px 14px 14px;
+  flex: 0 0 min(72vw, 320px); scroll-snap-align: center; border-radius: 50% 50% 14px 14px / 70px 70px 14px 14px;
   overflow: hidden; border: 3px solid var(--champagne-2); box-shadow: 0 20px 40px -15px rgba(42,24,18,.7); cursor: zoom-in;
 }
-.gallery img { width: 100%; aspect-ratio: 3 / 4.3; object-fit: cover; transition: transform .6s ease; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4.3; object-fit: cover; object-position: 50% 0%; transition: transform .6s ease; }
 .gallery figure:hover img { transform: scale(1.05); }
 .lightbox {
   position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 1.4rem;
@@ -427,3 +427,6 @@ body.opened .oval-wrap { animation: ovalIn 1.4s var(--ease) .4s forwards; }
   .reveal, .hero-step, .day, .timeline li, .oval-wrap { opacity: 1 !important; transform: none !important; }
   .petals { display: none; }
 }
+
+/* Stack the couple's names: Ojochogwu / & / Ifuemi */
+.opener-names em, .hero-names em, .footer-names em { display: block; line-height: 1.1; margin: .1em 0; }

@@ -7,7 +7,7 @@ const CONFIG = {
   brideName: "Olu-Daudu Ifuemi Victory",
   groomName: "Samuel Ojochogwu Sunday",
   brideShort: "Ifuemi",
-  groomShort: "Samuel",
+  groomShort: "Ojochogwu",
   brideFamily: "Mr. & Mrs. Olu-Daudu",
   groomFamily: "Mr. & Mrs. Sunday",
 
@@ -116,7 +116,7 @@ $("#openInvite").addEventListener("click", () => {
 });
 
 /* ---------- Ribbons ---------- */
-const ribbonBits = [CONFIG.brideShort, "♥", CONFIG.groomShort, "•", derived.dateShort, "•", CONFIG.hashtag, "•"];
+const ribbonBits = [CONFIG.groomShort, "♥", CONFIG.brideShort, "•", derived.dateShort, "•", CONFIG.hashtag, "•"];
 $$("[data-ribbon]").forEach((el) => {
   el.innerHTML = Array(6).fill(ribbonBits).flat().map((t) => `<span>${escapeHtml(t)}</span>`).join("");
 });
@@ -216,7 +216,7 @@ shuffle();
 
 /* ---------- Gallery ---------- */
 $("#gallery").innerHTML = CONFIG.gallery
-  .map((src, i) => `<figure><img src="${src}" alt="Photo of Ifuemi and Samuel ${i + 1}" loading="lazy" /></figure>`).join("");
+  .map((src, i) => `<figure><img src="${src}" alt="Photo of Ojochogwu and Ifuemi ${i + 1}" loading="lazy" /></figure>`).join("");
 $("#gallery").addEventListener("click", (e) => {
   const img = e.target.closest("img");
   if (!img) return;
@@ -269,7 +269,7 @@ $("#bank").addEventListener("click", async (e) => {
 });
 
 /* ---------- RSVP ---------- */
-const rsvpMsg = encodeURIComponent(`Hello! I'm delighted to confirm my attendance at the wedding of ${CONFIG.brideShort} & ${CONFIG.groomShort} on ${derived.dateShort}. ♥`);
+const rsvpMsg = encodeURIComponent(`Hello! I'm delighted to confirm my attendance at the wedding of ${CONFIG.groomShort} & ${CONFIG.brideShort} on ${derived.dateShort}. ♥`);
 $("#rsvp").innerHTML = CONFIG.rsvp.map((c) => `
   <div>
     <p class="rsvp-contact">${escapeHtml(c.name)}</p>
