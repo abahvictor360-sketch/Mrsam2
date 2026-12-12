@@ -12,7 +12,7 @@ const CONFIG = {
   groomFamily: "Mr. & Mrs. Sunday",
 
   // Wedding date & time (local time, 24h format)
-  date: "2027-04-24T14:00:00",
+  date: "2027-03-13T14:00:00",
   timeLabel: "2:00 PM",
 
   hashtag: "#MrAndMrsSam",
