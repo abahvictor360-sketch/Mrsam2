@@ -323,7 +323,7 @@ onScroll();
 /* ---------- Falling petals ---------- */
 const canvas = $("#petals");
 const ctx = canvas.getContext("2d");
-const petalColors = ["#f8f3ea", "#e8d6bc", "#d6bd98", "#8e1d30", "#6b0f1f"];
+const petalColors = ["#f8f3ea", "#e8d6bc", "#d9c2a0", "#6b0f1f", "#8e1d30", "#4a2c22"];
 let petals = [];
 function resize() {
   const dpr = Math.min(devicePixelRatio || 1, 2);

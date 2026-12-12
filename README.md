@@ -7,4 +7,4 @@ All names, dates, programme, venue, bank details and RSVP numbers are in the `CO
 To add background music, put an mp3 in `music/` and set `CONFIG.music` to its path, e.g. `/music/song.mp3`.
 
 ## Deploy
-Static site, no build step. Import the repo in Vercel (framework: Other) or run `npx vercel --prod`.
+Static site, no build step. Deployed as its own Vercel project, `mrsam2`, separate from the other `mrsam` project.
