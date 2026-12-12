@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut" />
+  <title>Mr &amp; Mrs Sam · Wedding Invitation</title>
+  <meta name="description" content="You are invited to celebrate the wedding of Mr &amp; Mrs Sam." />
+  <meta name="theme-color" content="#5c0f1d" />
+  <meta property="og:title" content="Mr &amp; Mrs Sam · Wedding Invitation" />
+  <meta property="og:description" content="Join us as we begin our forever." />
+  <meta property="og:image" content="/images/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Opening envelope -->
+  <div class="opener" id="opener">
+    <div class="opener-inner">
+      <p class="eyebrow light">You are cordially invited</p>
+      <h1 class="script light" data-bind="title"></h1>
+      <div class="seal" aria-hidden="true">S</div>
+      <button class="btn btn-ivory" id="openInvite">Open Invitation</button>
+    </div>
+  </div>
+
+  <button class="music" id="musicBtn" aria-label="Play music" hidden>
+    <span class="music-icon">♪</span><span class="music-label">Tap to play</span>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="drape drape-left" aria-hidden="true"></div>
+    <div class="drape drape-right" aria-hidden="true"></div>
+    <div class="hero-content reveal">
+      <div class="oval"><img src="/images/hero.jpg" alt="The couple" /></div>
+      <p class="eyebrow light">The Wedding Celebration of</p>
+      <h1 class="script light hero-title" data-bind="title"></h1>
+      <p class="hero-date" data-bind="dateLong"></p>
+      <p class="hero-time" data-bind="time"></p>
+      <p class="hero-note">Together with their families, they invite you to celebrate their marriage.</p>
+    </div>
+  </header>
+
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+
+  <main>
+    <!-- Invitation card -->
+    <section class="section ivory">
+      <article class="card invite reveal">
+        <p class="eyebrow">Special Invitation</p>
+        <div class="rings" aria-hidden="true">
+          <svg viewBox="0 0 64 40" width="64" height="40"><circle cx="24" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="40" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M36 6l4-4 4 4-4 3z" fill="currentColor"/></svg>
+        </div>
+        <p class="lede">A beautiful beginning to a lifetime of love, laughter and memories.</p>
+        <p class="eyebrow small">The families of</p>
+        <p class="family" data-bind="brideFamily"></p>
+        <p class="amp">&amp;</p>
+        <p class="family" data-bind="groomFamily"></p>
+        <p class="lede">joyfully invite you to the wedding ceremony of their children</p>
+        <h2 class="couple-names"><span data-bind="brideName"></span><span class="amp-big">&amp;</span><span data-bind="groomName"></span></h2>
+      </article>
+    </section>
+
+    <!-- Save the date -->
+    <section class="section champagne">
+      <div class="save-date reveal">
+        <div class="framed"><img src="/images/laugh.jpg" alt="The couple laughing together" loading="lazy" /></div>
+        <div class="calendar card">
+          <h3 class="cal-title" id="calTitle"></h3>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+      <div class="countdown reveal">
+        <p class="pill">Official Countdown</p>
+        <div class="cd-boxes">
+          <div><span id="cdD">00</span><small>Days</small></div>
+          <b>:</b>
+          <div><span id="cdH">00</span><small>Hours</small></div>
+          <b>:</b>
+          <div><span id="cdM">00</span><small>Mins</small></div>
+          <b>:</b>
+          <div><span id="cdS">00</span><small>Secs</small></div>
+        </div>
+        <p class="pill alt" id="cdNote">Until We Say I Do</p>
+      </div>
+    </section>
+
+    <!-- Our story -->
+    <section class="section ivory">
+      <p class="eyebrow center">Our Love Story</p>
+      <h2 class="section-title">Meet the Couple</h2>
+      <div class="story-grid">
+        <article class="card person reveal">
+          <div class="portrait"><img src="/images/lace.jpg" alt="The bride" loading="lazy" style="object-position:72% 30%" /></div>
+          <h3>The Bride</h3>
+          <p class="person-name" data-bind="brideName"></p>
+          <button class="btn btn-small" data-toggle="brideStory">View Story</button>
+          <p class="story" id="brideStory" data-bind="brideStory" hidden></p>
+        </article>
+        <article class="card person reveal">
+          <div class="portrait"><img src="/images/studio-white.jpg" alt="The groom" loading="lazy" style="object-position:30% 25%" /></div>
+          <h3>The Groom</h3>
+          <p class="person-name" data-bind="groomName"></p>
+          <button class="btn btn-small" data-toggle="groomStory">View Story</button>
+          <p class="story" id="groomStory" data-bind="groomStory" hidden></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Puzzle -->
+    <section class="section burgundy">
+      <div class="card glass puzzle-card reveal">
+        <p class="eyebrow light">A little something for our guests</p>
+        <h2 class="section-title light">A Little Wedding Fun</h2>
+        <p class="light-text">Tap two pieces to swap them and rebuild our picture.</p>
+        <div class="progress"><div class="progress-bar" id="pzBar"></div></div>
+        <p class="pz-count" id="pzCount">0 of 9 pieces correct</p>
+        <div class="puzzle" id="puzzle"></div>
+        <p class="pz-done" id="pzDone" hidden>Beautiful! You completed the puzzle. ♥</p>
+        <button class="btn btn-ivory btn-small" id="pzShuffle">Shuffle again</button>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section mocha">
+      <h2 class="section-title light">Our Gallery</h2>
+      <p class="eyebrow light center">Swipe through our moments</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- Programme -->
+    <section class="section ivory">
+      <div class="card reveal">
+        <p class="eyebrow">The Order of Events</p>
+        <h2 class="section-title">Programme of the Day</h2>
+        <p class="lede">Our big day is coming! Here's how we've arranged the events.</p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="section champagne">
+      <p class="eyebrow center">Wedding Day Location</p>
+      <h2 class="section-title">Join Us At</h2>
+      <div class="venues" id="venues"></div>
+    </section>
+
+    <!-- Gifting -->
+    <section class="section burgundy">
+      <div class="card glass reveal">
+        <h2 class="section-title light">Gifting</h2>
+        <p class="light-text">Your presence is the greatest gift. If you'd still love to bless our new beginning, you may use the details below. Thank you for your love and generosity.</p>
+        <div class="bank" id="bank"></div>
+        <p class="script light thanks">Thank you for celebrating with us</p>
+      </div>
+    </section>
+
+    <!-- Dress code -->
+    <section class="section ivory">
+      <p class="eyebrow center">What to Wear</p>
+      <h2 class="section-title">Colours of the Day</h2>
+      <p class="lede center">Kindly dress in any of our wedding colours.</p>
+      <div class="swatches">
+        <figure class="swatch reveal"><img src="/images/fabric-ivory.jpg" alt="Ivory satin" loading="lazy" /><figcaption>Ivory</figcaption></figure>
+        <figure class="swatch reveal"><img src="/images/fabric-champagne.jpg" alt="Champagne satin" loading="lazy" /><figcaption>Champagne</figcaption></figure>
+        <figure class="swatch reveal"><img src="/images/fabric-burgundy.jpg" alt="Burgundy satin" loading="lazy" /><figcaption>Burgundy</figcaption></figure>
+        <figure class="swatch reveal"><img src="/images/fabric-mocha.jpg" alt="Mocha satin" loading="lazy" /><figcaption>Mocha</figcaption></figure>
+      </div>
+      <p class="hashtag" data-bind="hashtag"></p>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section champagne">
+      <div class="card reveal">
+        <p class="eyebrow">RSVP</p>
+        <h2 class="section-title">Kindly Confirm Your Attendance</h2>
+        <p class="lede">We would love to celebrate this special day with you. Choose an option below to confirm your attendance.</p>
+        <div class="rsvp" id="rsvp"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script light" data-bind="title"></p>
+    <p data-bind="dateLong"></p>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
