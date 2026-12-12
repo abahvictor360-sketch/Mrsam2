@@ -210,14 +210,10 @@ function pick(pos) {
 $("#pzShuffle").addEventListener("click", shuffle);
 shuffle();
 
-/* ---------- Gallery (auto-scrolling, duplicated for a seamless loop) ---------- */
-const galleryHTML = CONFIG.gallery.map((src, i) =>
-  `<figure><img src="${src}" alt="Photo of Ifuemi and Samuel ${i + 1}" loading="lazy" /></figure>`).join("");
-$("#galleryTrack").innerHTML = galleryHTML + galleryHTML;
-const gallery = $(".gallery");
-gallery.addEventListener("touchstart", () => gallery.classList.add("paused"), { passive: true });
-gallery.addEventListener("touchend", () => setTimeout(() => gallery.classList.remove("paused"), 1500));
-gallery.addEventListener("click", (e) => {
+/* ---------- Gallery ---------- */
+$("#gallery").innerHTML = CONFIG.gallery
+  .map((src, i) => `<figure><img src="${src}" alt="Photo of Ifuemi and Samuel ${i + 1}" loading="lazy" /></figure>`).join("");
+$("#gallery").addEventListener("click", (e) => {
   const img = e.target.closest("img");
   if (!img) return;
   const lb = document.createElement("div");
